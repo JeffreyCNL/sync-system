@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { Socket, io } from 'socket.io-client';
 import ReactQuill, { UnprivilegedEditor } from 'react-quill';
+import { DeltaStatic } from 'quill';
 import 'react-quill/dist/quill.snow.css';
 import { Document, DocumentState, TextChangeData, UserJoinedData, Delta } from '../types';
 import './DocumentEditor.css';
@@ -49,7 +50,7 @@ function DocumentEditor() {
       isRemoteChangeRef.current = true;
       if (quillRef.current) {
         const quill = quillRef.current.getEditor();
-        quill.updateContents(data.delta, 'api');
+        quill.updateContents(data.delta as DeltaStatic, 'api');
       }
       isRemoteChangeRef.current = false;
     });
@@ -101,7 +102,7 @@ function DocumentEditor() {
 
   const handleContentChange = (
     value: string,
-    delta: Delta,
+    delta: DeltaStatic,
     source: string,
     editor: UnprivilegedEditor
   ): void => {
